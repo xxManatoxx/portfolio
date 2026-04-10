@@ -1,0 +1,23 @@
+ja:
+  errors:
+    unauthorized:
+      title: "認証エラー"
+      detail: "有効な認証トークンが必要です"
+    forbidden:
+      title: "アクセス拒否"
+      detail: "このリソースへのアクセス権限がありません"
+    not_found:
+      title: "リソース未存在"
+      detail: "データが見つかりませんでした"
+    unprocessable_entity:
+      title: "バリデーションエラー"
+      detail: "入力内容を確認してください"
+    conflict:
+      title: "競合エラー"
+      detail: "リソースが既に存在します"
+    too_many_requests:
+      title: "リクエスト制限"
+      detail: "リクエストが多すぎます。しばらくしてから再度お試しください"
+    internal_server_error:
+      title: "サーバーエラー"
+      detail: "エラーが発生しました。しばらくしてから再度お試しください"

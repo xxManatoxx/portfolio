@@ -1,0 +1,97 @@
+plugins:
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-performance
+
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "db/migrate/**/*"
+    - "vendor/**/*"
+    - "node_modules/**/*"
+    - "tmp/**/*"
+
+# --- Layout ---
+
+Layout/LineLength:
+  Max: 120
+
+# --- Metrics ---
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/routes/**/*"
+    - "config/routes.rb"
+    - "lib/tasks/**/*"
+
+Metrics/MethodLength:
+  Max: 15
+
+# --- Style ---
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/SymbolArray:
+  EnforcedStyle: brackets
+
+Style/WordArray:
+  EnforcedStyle: brackets
+
+# --- Rails ---
+
+Rails:
+  Enabled: true
+
+# --- RSpec ---
+
+RSpec/ExampleLength:
+  Max: 15
+
+RSpec/MultipleExpectations:
+  Max: 10
+
+RSpec/NestedGroups:
+  Max: 4
+
+# 日本語の context 記述を許容
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 10
+
+RSpec/MultipleDescribes:
+  Enabled: false
+
+RSpec/BeforeAfterAll:
+  Enabled: false
+
+RSpec/LetSetup:
+  Enabled: false
+
+# --- Naming ---
+
+Naming/PredicateMethod:
+  Enabled: false
+
+# --- Rails ---
+
+Rails/HasManyOrHasOneDependent:
+  Enabled: false
+
+Rails/Exit:
+  Exclude:
+    - "lib/**/*"
+    - "spec/**/*"

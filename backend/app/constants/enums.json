@@ -1,0 +1,140 @@
+{
+  "Theme": {
+    "values": [
+      "starfield",
+      "aurora",
+      "sakura",
+      "ocean",
+      "forest",
+      "sunset",
+      "lavender",
+      "monochrome",
+      "citrus",
+      "mint",
+      "ember",
+      "arctic"
+    ],
+    "labels": {
+      "starfield": "Starfield",
+      "aurora": "Aurora",
+      "sakura": "Bloom",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "sunset": "Sunset",
+      "lavender": "Lavender",
+      "monochrome": "Monochrome",
+      "citrus": "Citrus",
+      "mint": "Mint",
+      "ember": "Ember",
+      "arctic": "Arctic"
+    }
+  },
+  "MemberRole": {
+    "values": [
+      "admin",
+      "editor",
+      "viewer"
+    ],
+    "labels": {
+      "admin": "管理者",
+      "editor": "編集者",
+      "viewer": "閲覧者"
+    }
+  },
+  "OperationalOverheadUnit": {
+    "values": [
+      "daily",
+      "monthly"
+    ],
+    "labels": {
+      "daily": "日額",
+      "monthly": "月額"
+    }
+  },
+  "ItemType": {
+    "values": [
+      "supply",
+      "allocation"
+    ],
+    "labels": {
+      "supply": "供給",
+      "allocation": "配分"
+    }
+  },
+  "MethodType": {
+    "values": [
+      "institutional_billing",
+      "digital_asset",
+      "petty_cash",
+      "direct_disbursement",
+      "distributed_settlement",
+      "other"
+    ],
+    "labels": {
+      "institutional_billing": "法人決済",
+      "digital_asset": "デジタルアセット",
+      "cash": "小口現金",
+      "direct_disbursement": "銀行振込",
+      "distributed_settlement": "長期債務",
+      "other": "その他"
+    }
+  },
+  "DigitalAssetTransactionType": {
+    "values": [
+      "provision",
+      "utilization"
+    ],
+    "labels": {
+      "provision": "供給",
+      "utilization": "利用"
+    }
+  },
+  "ItemStatus": {
+    "values": [
+      "planned",
+      "committed"
+    ],
+    "labels": {
+      "planned": "計画",
+      "committed": "確定"
+    }
+  },
+  "ItemSort": {
+    "values": [
+      "effective_date_desc",
+      "effective_date_asc",
+      "value_desc",
+      "value_asc"
+    ],
+    "labels": {
+      "effective_date_desc": "計上日 新しい順",
+      "effective_date_asc": "計上日 古い順",
+      "value_desc": "金額 高い順",
+      "value_asc": "金額 低い順"
+    }
+  },
+  "ShiftStatus": {
+    "values": [
+      "authorized",
+      "voided"
+    ],
+    "labels": {
+      "authorized": "承認済み",
+      "voided": "無効"
+    }
+  },
+  "ActivityLogAction": {
+    "values": [
+      "create",
+      "update",
+      "delete",
+      "cancel"
+    ],
+    "labels": {
+      "create": "作成",
+      "update": "更新",
+      "delete": "削除",
+      "cancel": "キャンセル"
+    }
+  }
+}

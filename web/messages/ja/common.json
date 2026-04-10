@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Ground Control",
+    "description": "リソース供給と配分を可視化し、将来の運用余力を精密に予測する戦略的リソース計画（SRP）システム"
+  },
+  "appName": "Ground Control",
+  "nav": {
+    "home": "ホーム",
+    "calendar": "カレンダー",
+    "items": "リソース実績",
+    "shifts": "稼働割当",
+    "settings": "設定",
+    "mainNav": "メインナビゲーション",
+    "createItem": "実績登録",
+    "create": "登録"
+  },
+  "action": {
+    "save": "保存",
+    "saving": "保存中...",
+    "cancel": "キャンセル",
+    "edit": "編集",
+    "delete": "削除",
+    "close": "閉じる",
+    "back": "← 戻る"
+  },
+  "error": {
+    "generic": "エラーが発生しました。しばらくしてから再度お試しください",
+    "loadFailed": "データの読み込みに失敗しました。しばらくしてから再度お試しください。",
+    "network": "通信エラーが発生しました。インターネット接続を確認してください"
+  },
+  "confirm": {
+    "delete": "削除すると元に戻せません。削除しますか？",
+    "discardChanges": "入力内容が失われます。閉じますか？",
+    "discardTitle": "変更の破棄",
+    "deleteTitle": "削除の確認"
+  },
+  "loading": "読み込み中...",
+  "theme": {
+    "starfield": "Starfield",
+    "nebula": "Nebula",
+    "aurora": "Aurora",
+    "slate": "Deep Slate",
+    "cockpitAmber": "Cockpit Amber",
+    "midnightHorizon": "Midnight Horizon",
+    "cosmicGold": "Cosmic Gold",
+    "sapphireDepth": "Sapphire Depth",
+    "iceCockpit": "Ice Cockpit",
+    "roseDusk": "Rose Dusk",
+    "forestDepth": "Forest Depth",
+    "moonlight": "Moonlight",
+    "crimsonNeon": "Crimson Neon"
+  }
+}

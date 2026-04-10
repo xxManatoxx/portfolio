@@ -1,0 +1,31 @@
+{
+  "dashboard": {
+    "empty": {
+      "welcome": "Welcome to Ground Control!",
+      "prompt": "Start by creating your first Entry",
+      "description": "Once you add inflow or outflow plans,\nyour [Product Name] will appear here",
+      "cta": "Create your first Entry"
+    },
+    "outlook": {
+      "currentMonth": "This month",
+      "nextMonth": "Next month",
+      "balanceOutlook": "(Net [Product Name])",
+      "monthlyFlow": "Monthly: {value}",
+      "yearly": "Yearly [Product Name]"
+    },
+    "pendingCheck": {
+      "title": "Pending Check",
+      "count": "{count} items"
+    },
+    "summary": {
+      "title": "Supply & Allocation Summary",
+      "inflow": "Supply",
+      "outflow": "Allocation",
+      "balance": "Net"
+    },
+    "category": {
+      "title": "Allocation by Category (This month)",
+      "other": "Other"
+    }
+  }
+}

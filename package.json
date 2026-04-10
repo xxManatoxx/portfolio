@@ -1,0 +1,40 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "本システムは、「事後の記録」ではなく「事前の計画（見積）」と「確実な実績確定」を軸に、月末の着地残高を1円単位で正確に予測・管理するためのエンジニア・管理職向けキャッシュフロー管理プラットフォームです。",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "**/package.json": "node scripts/check-platform-packages.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxManatoxx/portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/xxManatoxx/portfolio/issues"
+  },
+  "homepage": "https://github.com/xxManatoxx/portfolio#readme",
+  "devDependencies": {
+    "@asteasolutions/zod-to-openapi": "^8.5.0",
+    "lint-staged": "^16.4.0",
+    "simple-git-hooks": "^2.13.1",
+    "tsx": "^4.21.0",
+    "zod": "^4.3.6"
+  }
+}

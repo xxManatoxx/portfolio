@@ -1,0 +1,55 @@
+#!/bin/bash
+set -e
+
+PROJECT=portfolio-test
+COMPOSE="docker compose -f docker-compose.test.yml -p $PROJECT"
+cd "$(dirname "$0")/.."
+
+# 隔離テスト環境のポート（トップレベルと被らない 1xxxx 帯）
+TEST_API_PORT=13000
+TEST_FIREBASE_PORT=19099
+
+case "${1:-}" in
+  up)
+    $COMPOSE up -d --build --wait
+    $COMPOSE exec web bundle exec rails db:prepare
+    echo "Test environment ready."
+    echo "  API:      http://localhost:${TEST_API_PORT}"
+    echo "  Firebase: http://localhost:${TEST_FIREBASE_PORT}"
+    ;;
+  down)
+    $COMPOSE down --volumes --remove-orphans
+    echo "Test environment stopped."
+    ;;
+  run)
+    shift
+    $COMPOSE exec web bundle exec rspec "$@"
+    ;;
+  lint)
+    shift || true
+    $COMPOSE exec web bundle exec rubocop "$@"
+    ;;
+  e2e)
+    # 隔離テスト環境のポートで Playwright E2E API テストを実行
+    shift || true
+    cd ../web
+    E2E_WITH_API=true \
+    NEXT_PUBLIC_API_MOCK=false \
+    NEXT_PUBLIC_API_URL="http://localhost:${TEST_API_PORT}" \
+    FIREBASE_AUTH_EMULATOR_URL="http://localhost:${TEST_FIREBASE_PORT}" \
+    PROJECT_ROOT="$(cd .. && pwd)" \
+    COMPOSE_PROJECT="${PROJECT}" \
+    npx playwright test ${@:-e2e/api-auth.spec.ts}
+    ;;
+  *)
+    echo "Usage: bin/test-runner <command>"
+    echo ""
+    echo "Commands:"
+    echo "  up          Start test containers and prepare DB"
+    echo "  down        Stop and remove test containers"
+    echo "  run [args]  Run rspec (e.g. bin/test-runner run spec/requests/)"
+    echo "  lint [args] Run rubocop (e.g. bin/test-runner lint --autocorrect)"
+    echo "  e2e [spec]  Run Playwright E2E with isolated API (default: api-auth.spec.ts)"
+    exit 1
+    ;;
+esac

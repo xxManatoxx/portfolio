@@ -1,0 +1,32 @@
+@utility forest-depth-bg {
+  background:
+    radial-gradient(ellipse at 40% 60%, rgba(20,140,60,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(30,120,50,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #041a0a 0%, #020d05 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 16% 24%, rgba(120,255,150,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 60%, rgba(100,230,130,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 62% 16%, rgba(140,255,170,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 46%, rgba(110,240,140,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 26% 82%, rgba(130,250,160,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 56% 36%, rgba(90,220,120,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 72%, rgba(120,255,150,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 12%, rgba(140,255,170,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 36% 44%, rgba(100,230,130,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 8% 56%, rgba(80,210,110,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}

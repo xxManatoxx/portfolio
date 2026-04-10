@@ -1,0 +1,32 @@
+@utility midnight-horizon-bg {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(20,80,160,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 30%, rgba(30,60,140,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #040a1a 0%, #020510 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, rgba(140,200,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 58%, rgba(120,180,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 58% 12%, rgba(160,210,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 42%, rgba(130,190,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 22% 78%, rgba(150,200,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 52% 38%, rgba(100,170,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 68% 68%, rgba(140,200,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 18%, rgba(160,210,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 32% 48%, rgba(120,180,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 8% 62%, rgba(100,160,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}

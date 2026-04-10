@@ -1,0 +1,32 @@
+@utility ice-cockpit-bg {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(20,180,200,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(30,160,190,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #041418 0%, #020a0c 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 18% 28%, rgba(150,240,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 44% 64%, rgba(130,220,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 64% 18%, rgba(170,250,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 84% 48%, rgba(140,230,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 28% 84%, rgba(160,240,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 58% 34%, rgba(120,210,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 74% 74%, rgba(150,240,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 8% 54%, rgba(170,250,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 44%, rgba(130,220,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 92% 62%, rgba(110,200,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}

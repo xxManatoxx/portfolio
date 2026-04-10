@@ -1,0 +1,32 @@
+@utility nebula-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(120,40,200,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(40,80,200,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #0a0a1a 0%, #03030d 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 35%, rgba(200,180,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 10% 60%, rgba(180,160,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}

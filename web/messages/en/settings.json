@@ -1,0 +1,120 @@
+{
+  "settings": {
+    "title": "Settings",
+    "backToHome": "Back to home",
+    "tabLabel": "Settings tabs",
+    "tabs": {
+      "project": "Project Settings",
+      "personal": "Personal Settings"
+    },
+    "project": {
+      "info": "Project Info",
+      "name": "Project Name",
+      "nameLabel": "Project name",
+      "toast": {
+        "nameUpdated": "Project name updated",
+        "nameUpdateFailed": "Failed to update project name"
+      }
+    },
+    "member": {
+      "title": "Member Management",
+      "userLink": "User link",
+      "hasUser": "Yes",
+      "noUser": "No",
+      "addMember": "+ Add member",
+      "addModalTitle": "Add Member",
+      "editModalTitle": "Edit Member",
+      "nameLabel": "Member name",
+      "roleLabel": "Role",
+      "emailLabel": "Invitation email (optional)",
+      "adding": "Adding...",
+      "add": "Add",
+      "updating": "Updating...",
+      "update": "Update",
+      "role": {
+        "admin": "Admin",
+        "editor": "Editor",
+        "viewer": "Viewer"
+      },
+      "toast": {
+        "added": "Member added",
+        "addFailed": "Failed to add member",
+        "updated": "Member updated",
+        "updateFailed": "Failed to update member"
+      }
+    },
+    "serviceAgreement": {
+      "title": "Service Agreement Master",
+      "empty": "No members have work contracts configured",
+      "hourlyWageShort": "Hourly: ¥{wage}",
+      "transportationFeeShort": "Transport: ¥{fee}/{unit}",
+      "closingDayShort": "Closing: {day}th",
+      "settlementShort": "Payment: {offset}{day}th",
+      "offsetMonth": {
+        "current": "Current month",
+        "next": "Next month",
+        "twoMonthsLater": "2 months later"
+      },
+      "modalTitleCreate": "Register Service Agreement",
+      "modalTitleEdit": "Edit Service Agreement",
+      "hourlyWageLabel": "Hourly wage (JPY)",
+      "transportationFeeLabel": "Transportation fee (JPY)",
+      "transportationFeeUnitLabel": "Transportation fee unit",
+      "closingDayLabel": "Closing day",
+      "settlementDayLabel": "Settlement day",
+      "settlementMonthLabel": "Settlement month",
+      "feeUnit": {
+        "daily": "Daily",
+        "monthly": "Monthly"
+      },
+      "toast": {
+        "created": "Work contract registered",
+        "createFailed": "Failed to register work contract",
+        "updated": "Work contract updated",
+        "updateFailed": "Failed to update work contract"
+      }
+    },
+    "menu": {
+      "title": "Menu",
+      "categories": "Category Management",
+      "allocationTags": "Allocation Tag Management",
+      "paymentMethods": "Payment Method Management",
+      "activityLog": "Activity Log"
+    },
+    "language": {
+      "title": "Language",
+      "currentLanguage": "Current language",
+      "change": "Change",
+      "locale": {
+        "ja": "日本語",
+        "en": "English"
+      },
+      "toast": {
+        "changed": "Language changed"
+      }
+    },
+    "theme": {
+      "title": "Theme",
+      "currentTheme": "Current theme",
+      "change": "Change",
+      "selectModalTitle": "Select Theme",
+      "selectModalLabel": "Theme selection",
+      "toast": {
+        "changed": "Theme changed",
+        "changeFailed": "Failed to change theme"
+      }
+    },
+    "account": {
+      "title": "Account",
+      "switchProject": "Switch Project",
+      "logout": "Log out",
+      "logoutConfirm": "Are you sure you want to log out?",
+      "yes": "Yes",
+      "no": "No",
+      "toast": {
+        "loggedOut": "Logged out",
+        "logoutFailed": "Failed to log out"
+      }
+    }
+  }
+}

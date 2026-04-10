@@ -1,0 +1,49 @@
+# OS Specific
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Security / Credentials
+web/e2e/.auth/
+.env
+.env.*.local
+.env.local
+backend/config/master.key
+backend/config/credentials.yml.enc
+*.pem
+
+# Dependencies
+node_modules/
+backend/vendor/bundle/
+
+# Build / Output / Logs
+web/.next/
+web/out/
+web/build/
+web/coverage/
+test-results/
+playwright-report/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Backend Temporary / Logs
+backend/log/
+backend/tmp/
+backend/coverage/
+backend/storage/
+backend/public/system/
+
+# Next.js / Typescript
+*.tsbuildinfo
+next-env.d.ts
+*storybook.log
+storybook-static
+
+# Misc
+.vercel

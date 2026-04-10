@@ -1,0 +1,4449 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Strategic Resource Planning API",
+    "version": "1.0.0",
+    "description": "Strategic Resource Planning (SRP) System for organizational resource optimization and allocation."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "MemberPathParams": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "HealthCheck": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          },
+          "version": {
+            "type": "string",
+            "example": "1.0.0"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-a5c0-7d2a-8e1b-3c4d5e6f7a8b"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "taro@example.com"
+          },
+          "display_name": {
+            "type": "string",
+            "example": "山田太郎"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "display_name",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "https://example.com/errors/not_found"
+          },
+          "title": {
+            "type": "string",
+            "example": "Not Found"
+          },
+          "status": {
+            "type": "integer",
+            "example": 404
+          },
+          "detail": {
+            "type": "string",
+            "example": "データが見つかりませんでした"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail"
+        ]
+      },
+      "UserSettings": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b2d1-7e3b-9a2c-4d5e6f7a8b9c"
+          },
+          "theme": {
+            "$ref": "#/components/schemas/Theme"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "theme",
+          "updated_at"
+        ]
+      },
+      "Theme": {
+        "type": "string",
+        "enum": [
+          "starfield",
+          "aurora",
+          "sakura",
+          "ocean",
+          "forest",
+          "sunset",
+          "lavender",
+          "monochrome",
+          "citrus",
+          "mint",
+          "ember",
+          "arctic"
+        ],
+        "description": "テーマ設定。デフォルトは starfield（星空）",
+        "example": "starfield"
+      },
+      "ValidationErrorResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ErrorResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "example": "name"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "を入力してください"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "message"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "errors"
+            ]
+          }
+        ]
+      },
+      "UpdateUserSettingsRequest": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Theme"
+              },
+              {
+                "description": "変更するテーマキー",
+                "example": "aurora"
+              }
+            ]
+          }
+        },
+        "required": [
+          "theme"
+        ]
+      },
+      "ProjectListResponse": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            }
+          }
+        },
+        "required": [
+          "projects"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-a5c0-7d2a-8e1b-3c4d5e6f7a8b"
+          },
+          "name": {
+            "type": "string",
+            "example": "佐藤家のProject Dashboard"
+          },
+          "member_count": {
+            "type": "integer",
+            "example": 3
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "member_count",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "CreateProjectRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "佐藤家のProject Dashboard"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateProjectRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "佐藤家のProject Dashboard（更新）"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "MemberListResponse": {
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Member"
+            }
+          }
+        },
+        "required": [
+          "members"
+        ]
+      },
+      "Member": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "name": {
+            "type": "string",
+            "example": "山田太郎"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MemberRole"
+          },
+          "has_user": {
+            "type": "boolean",
+            "description": "User紐付けの有無。true=招待済みメンバー、false=タグ付け専用プロファイル",
+            "example": true
+          },
+          "has_work_contract": {
+            "type": "boolean",
+            "description": "勤務条件マスタの設定有無",
+            "example": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "has_user",
+          "has_work_contract",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "MemberRole": {
+        "type": "string",
+        "enum": [
+          "admin",
+          "editor",
+          "viewer"
+        ]
+      },
+      "CreateMemberRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "山田太郎"
+          },
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MemberRole"
+              },
+              {
+                "example": "admin"
+              }
+            ]
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "招待メールアドレス。指定するとUser紐付けありのメンバーとして作成",
+            "example": "taro@example.com"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateMemberRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "山田太郎"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MemberRole"
+          }
+        }
+      },
+      "ServiceAgreement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5f-e5f6-7dce-c8b5-3a4b5c6d7e8f"
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "member_name": {
+            "type": "string",
+            "example": "山田太郎"
+          },
+          "base_unit_rate": {
+            "type": "integer",
+            "example": 1028
+          },
+          "fixed_overhead_allowance": {
+            "type": "integer",
+            "example": 500
+          },
+          "overhead_allowance_unit": {
+            "$ref": "#/components/schemas/OperationalOverheadUnit"
+          },
+          "closing_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 15
+          },
+          "settlement_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 25
+          },
+          "settlement_offset_months": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "example": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "member_id",
+          "member_name",
+          "base_unit_rate",
+          "fixed_overhead_allowance",
+          "overhead_allowance_unit",
+          "closing_day",
+          "settlement_day",
+          "settlement_offset_months",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "OperationalOverheadUnit": {
+        "type": "string",
+        "enum": [
+          "daily",
+          "monthly"
+        ],
+        "example": "daily"
+      },
+      "CreateServiceAgreementRequest": {
+        "type": "object",
+        "properties": {
+          "base_unit_rate": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1028
+          },
+          "fixed_overhead_allowance": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 500
+          },
+          "overhead_allowance_unit": {
+            "$ref": "#/components/schemas/OperationalOverheadUnit"
+          },
+          "closing_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 15
+          },
+          "settlement_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 25
+          },
+          "settlement_offset_months": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "example": 1
+          }
+        },
+        "required": [
+          "base_unit_rate",
+          "closing_day",
+          "settlement_day",
+          "settlement_offset_months"
+        ]
+      },
+      "UpdateServiceAgreementRequest": {
+        "type": "object",
+        "properties": {
+          "base_unit_rate": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1028
+          },
+          "fixed_overhead_allowance": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 500
+          },
+          "overhead_allowance_unit": {
+            "$ref": "#/components/schemas/OperationalOverheadUnit"
+          },
+          "closing_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 15
+          },
+          "settlement_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 25
+          },
+          "settlement_offset_months": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "example": 1
+          }
+        }
+      },
+      "CategoryListResponse": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        },
+        "required": [
+          "categories"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+          },
+          "item_type": {
+            "$ref": "#/components/schemas/ItemType"
+          },
+          "name": {
+            "type": "string",
+            "example": "Operational Infrastructure"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          },
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "論理削除日時。NULLならアクティブ",
+            "example": null
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "item_type",
+          "name",
+          "sort_order",
+          "archived_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ItemType": {
+        "type": "string",
+        "enum": [
+          "supply",
+          "allocation"
+        ]
+      },
+      "CreateCategoryRequest": {
+        "type": "object",
+        "properties": {
+          "item_type": {
+            "$ref": "#/components/schemas/ItemType"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "Operational Infrastructure"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          }
+        },
+        "required": [
+          "item_type",
+          "name"
+        ]
+      },
+      "UpdateCategoryRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "Operational Infrastructure"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          }
+        }
+      },
+      "AllocationTagListResponse": {
+        "type": "object",
+        "properties": {
+          "allocation_tags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllocationTag"
+            }
+          }
+        },
+        "required": [
+          "allocation_tags"
+        ]
+      },
+      "AllocationTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+          },
+          "name": {
+            "type": "string",
+            "example": "Organization Group"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          },
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "論理削除日時。NULLならアクティブ",
+            "example": null
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sort_order",
+          "archived_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "CreateAllocationTagRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "Organization Group"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateAllocationTagRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "example": "Organization Group"
+          },
+          "sort_order": {
+            "type": "integer",
+            "example": 0
+          }
+        }
+      },
+      "PaymentMethodListResponse": {
+        "type": "object",
+        "properties": {
+          "payment_methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentMethod"
+            }
+          }
+        },
+        "required": [
+          "payment_methods"
+        ]
+      },
+      "PaymentMethod": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+          },
+          "method_type": {
+            "$ref": "#/components/schemas/MethodType"
+          },
+          "name": {
+            "type": "string",
+            "example": "Institutional Billing"
+          },
+          "institutional_billing": {
+            "$ref": "#/components/schemas/InstitutionalBillingSettings"
+          },
+          "digital_asset_balance": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "デジタルアセットCurrent Status Balance。method_type が digital_asset の場合のみ存在",
+            "example": 3200
+          },
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": null
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "method_type",
+          "name",
+          "institutional_billing",
+          "digital_asset_balance",
+          "archived_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "MethodType": {
+        "type": "string",
+        "enum": [
+          "institutional_billing",
+          "digital_asset",
+          "petty_cash",
+          "direct_disbursement",
+          "distributed_settlement",
+          "other"
+        ]
+      },
+      "InstitutionalBillingSettings": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "closing_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 15
+          },
+          "settlement_offset_months": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2,
+            "example": 1
+          },
+          "settlement_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 31,
+            "example": 10
+          }
+        },
+        "required": [
+          "closing_day",
+          "settlement_offset_months",
+          "settlement_day"
+        ],
+        "description": "法人決済固有設定。method_type が institutional_billing の場合のみ存在"
+      },
+      "CreatePaymentMethodRequest": {
+        "type": "object",
+        "properties": {
+          "method_type": {
+            "$ref": "#/components/schemas/MethodType"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "Institutional Billing"
+          },
+          "institutional_billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstitutionalBillingSettings"
+              },
+              {
+                "description": "method_type が institutional_billing の場合に必須"
+              }
+            ]
+          }
+        },
+        "required": [
+          "method_type",
+          "name"
+        ]
+      },
+      "UpdatePaymentMethodRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "example": "Institutional Billing"
+          },
+          "institutional_billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/InstitutionalBillingSettings"
+              },
+              {
+                "description": "method_type が institutional_billing の場合のみ更新可能"
+              }
+            ]
+          }
+        }
+      },
+      "DigitalAssetTransactionListResponse": {
+        "type": "object",
+        "properties": {
+          "payment_method_name": {
+            "type": "string",
+            "example": "Internal Credit"
+          },
+          "balance": {
+            "type": "integer",
+            "description": "現在高（provision 合計 - utilization 合計）",
+            "example": 3200
+          },
+          "monthly_provision_total": {
+            "type": "integer",
+            "description": "対象月の供給合計（正の値）",
+            "example": 8000
+          },
+          "monthly_utilization_total": {
+            "type": "integer",
+            "description": "対象月の利用合計（正の値）",
+            "example": 4300
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DigitalAssetTransaction"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "payment_method_name",
+          "balance",
+          "monthly_provision_total",
+          "monthly_utilization_total",
+          "transactions",
+          "meta"
+        ]
+      },
+      "DigitalAssetTransaction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-e4d5-7d6e-c25f-7a8b9c0d1e2f"
+          },
+          "recorded_on": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-04-15"
+          },
+          "description": {
+            "type": "string",
+            "example": "Asset Provision"
+          },
+          "transaction_type": {
+            "$ref": "#/components/schemas/DigitalAssetTransactionType"
+          },
+          "value": {
+            "type": "integer",
+            "description": "Value（正の値）。種別は transaction_type で区別する",
+            "example": 5000
+          },
+          "entry_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "利用時に紐付くEntry（Allocation）のID。供給時はnull",
+            "example": null
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-15T10:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "recorded_on",
+          "description",
+          "transaction_type",
+          "value",
+          "entry_id",
+          "created_at"
+        ]
+      },
+      "DigitalAssetTransactionType": {
+        "type": "string",
+        "enum": [
+          "provision",
+          "utilization"
+        ],
+        "description": "取引種別。provision=供給、utilization=利用"
+      },
+      "PaginationMeta": {
+        "type": "object",
+        "properties": {
+          "current_page": {
+            "type": "integer",
+            "example": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "example": 20
+          },
+          "total_count": {
+            "type": "integer",
+            "example": 42
+          },
+          "total_pages": {
+            "type": "integer",
+            "example": 3
+          }
+        },
+        "required": [
+          "current_page",
+          "per_page",
+          "total_count",
+          "total_pages"
+        ]
+      },
+      "ItemListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemSummary"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "items",
+          "meta"
+        ]
+      },
+      "ItemSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-f5e6-7d7f-d360-8b9c0d1e2f3a"
+          },
+          "name": {
+            "type": "string",
+            "example": "Operational Infrastructure"
+          },
+          "item_type": {
+            "$ref": "#/components/schemas/ItemType"
+          },
+          "value": {
+            "type": "integer",
+            "description": "Value（正の値）。種別は item_type で区別",
+            "example": 5000
+          },
+          "entry_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Transaction Date（発生主義的な参照用日付）",
+            "example": "2026-03-28"
+          },
+          "effective_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Posting Date（Status Projection・月次集計の基準日）",
+            "example": "2026-04-01"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ItemStatus"
+          },
+          "allocation_tag": {
+            "$ref": "#/components/schemas/ItemAllocationTagRef"
+          },
+          "cancelled_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": null
+          },
+          "category": {
+            "$ref": "#/components/schemas/ItemCategoryRef"
+          },
+          "payment_method": {
+            "$ref": "#/components/schemas/ItemPaymentMethodRef"
+          },
+          "member": {
+            "$ref": "#/components/schemas/ItemMemberRef"
+          },
+          "item_group_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Resource Group ID。単発Entryでも常にグループを持つ",
+            "example": null
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "item_type",
+          "value",
+          "entry_date",
+          "effective_date",
+          "status",
+          "allocation_tag",
+          "cancelled_at",
+          "category",
+          "payment_method",
+          "member",
+          "item_group_id"
+        ]
+      },
+      "ItemStatus": {
+        "type": "string",
+        "enum": [
+          "planned",
+          "committed"
+        ]
+      },
+      "ItemAllocationTagRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+          },
+          "name": {
+            "type": "string",
+            "example": "Organization Group"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ItemCategoryRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+          },
+          "name": {
+            "type": "string",
+            "example": "Resource Consumption"
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "📦"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "icon"
+        ]
+      },
+      "ItemPaymentMethodRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+          },
+          "name": {
+            "type": "string",
+            "example": "Institutional Billing"
+          },
+          "method_type": {
+            "type": "string",
+            "example": "institutional_billing"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "method_type"
+        ]
+      },
+      "ItemMemberRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "name": {
+            "type": "string",
+            "example": "山田太郎"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ItemSort": {
+        "type": "string",
+        "enum": [
+          "effective_date_desc",
+          "effective_date_asc",
+          "value_desc",
+          "value_asc"
+        ],
+        "description": "並び替え。未指定の場合は effective_date_desc",
+        "example": "effective_date_desc"
+      },
+      "ItemGroupResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5f-a1b2-7d8a-e471-9c0d1e2f3a4b"
+          },
+          "name": {
+            "type": "string",
+            "example": "Operational Infrastructure"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-01T10:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-01T10:00:00Z"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemInGroup"
+            },
+            "description": "グループに属するEntry一覧"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at",
+          "items"
+        ]
+      },
+      "ItemInGroup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ItemSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "estimated_value": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "見積もり時Value。確定時に元の予定額を保持。予実比較に使用",
+                "example": null
+              },
+              "memo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "Infrastructure cost allocation"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-04-01T10:00:00Z"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-04-01T10:00:00Z"
+              }
+            },
+            "required": [
+              "estimated_value",
+              "memo",
+              "created_at",
+              "updated_at"
+            ]
+          }
+        ]
+      },
+      "CreateItemGroupRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Operational Infrastructure"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateItemItem"
+            },
+            "minItems": 1,
+            "description": "Entry一覧。単件登録はN=1、Installment AllocationはN>1"
+          }
+        },
+        "required": [
+          "name",
+          "items"
+        ]
+      },
+      "CreateItemItem": {
+        "type": "object",
+        "properties": {
+          "item_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemType"
+              },
+              {
+                "description": "種別。supply=供給、allocation=配分",
+                "example": "allocation"
+              }
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Value（正の整数）。種別は item_type で行う",
+            "example": 5000
+          },
+          "category_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+          },
+          "entry_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Transaction Date（発生主義的な参照用日付）",
+            "example": "2026-03-28"
+          },
+          "payment_method_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "決済/実行手段ID。Supplyの場合は省略可",
+            "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ItemStatus"
+              },
+              {
+                "example": "planned"
+              }
+            ]
+          },
+          "allocation_tag_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Allocation Tag ID。Allocationのみ設定可。省略時はNULL",
+            "example": null
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "Infrastructure cost allocation"
+          }
+        },
+        "required": [
+          "item_type",
+          "value",
+          "entry_date",
+          "status"
+        ]
+      },
+      "UpdateItemGroupRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Operational Infrastructure"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateItemItem"
+            },
+            "minItems": 1,
+            "description": "Entry一覧。既存のEntryを全置換する"
+          }
+        },
+        "required": [
+          "name",
+          "items"
+        ]
+      },
+      "BulkCreateItemsResponse": {
+        "type": "object",
+        "properties": {
+          "item_group_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5f-a1b2-7d8a-e471-9c0d1e2f3a4b"
+          },
+          "created_count": {
+            "type": "integer",
+            "example": 12
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "example": "01961f5f-c3d4-7dac-a693-1e2f3a4b5c6d"
+                },
+                "effective_date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Posting Date",
+                  "example": "2026-04-25"
+                },
+                "value": {
+                  "type": "integer",
+                  "description": "Value（正の値）",
+                  "example": 10000
+                }
+              },
+              "required": [
+                "id",
+                "effective_date",
+                "value"
+              ]
+            }
+          }
+        },
+        "required": [
+          "item_group_id",
+          "created_count",
+          "items"
+        ]
+      },
+      "BulkCreateItemsRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Recurring Service Charge"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1回あたりのValue（正の整数）",
+            "example": 10000
+          },
+          "category_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+          },
+          "payment_method_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "決済手段ID（必須。BE が自動的に計上日を算出）",
+            "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+          },
+          "allocation_tag_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": null
+          },
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "start_month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "開始月（yyyy-MM形式）",
+            "example": "2026-04"
+          },
+          "end_month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "description": "終了月（yyyy-MM形式）",
+            "example": "2027-03"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "payment_method_id",
+          "start_month",
+          "end_month"
+        ]
+      },
+      "ShiftListResponse": {
+        "type": "object",
+        "properties": {
+          "shifts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Shift"
+            }
+          },
+          "monthly_estimated_inflow": {
+            "type": "integer",
+            "description": "対象月のリソース供給見込み合計",
+            "example": 142800
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "shifts",
+          "monthly_estimated_inflow",
+          "meta"
+        ]
+      },
+      "Shift": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5f-d4e5-7dbd-b7a4-2f3a4b5c6d7e"
+          },
+          "member": {
+            "$ref": "#/components/schemas/ShiftMemberRef"
+          },
+          "work_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-04-02"
+          },
+          "start_time": {
+            "type": "string",
+            "description": "HH:mm形式",
+            "example": "09:00"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "HH:mm形式",
+            "example": "17:00"
+          },
+          "break_minutes": {
+            "type": "integer",
+            "example": 60
+          },
+          "estimated_inflow": {
+            "type": "integer",
+            "description": "稼働時間に基づくリソース供給見込み額",
+            "example": 7200
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShiftStatus"
+          },
+          "cancellation_reason": {
+            "$ref": "#/components/schemas/CancellationReason"
+          },
+          "cancellation_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": null
+          },
+          "cancelled_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": null
+          },
+          "item_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "自動生成されたリソース供給 Entry の ID",
+            "example": "01961f5e-f5e6-7d7f-d360-8b9c0d1e2f3a"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-01T10:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-01T10:00:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "member",
+          "work_date",
+          "start_time",
+          "end_time",
+          "break_minutes",
+          "estimated_inflow",
+          "status",
+          "cancellation_reason",
+          "cancellation_note",
+          "cancelled_at",
+          "item_id",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ShiftMemberRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "name": {
+            "type": "string",
+            "example": "山田太郎"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ShiftStatus": {
+        "type": "string",
+        "enum": [
+          "authorized",
+          "voided"
+        ]
+      },
+      "CancellationReason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "incident",
+          "operational_adjustment",
+          "resource_constraint",
+          "other",
+          null
+        ],
+        "example": null
+      },
+      "CreateShiftRequest": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "work_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-04-02"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "example": "09:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "example": "17:00"
+          },
+          "break_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 60
+          }
+        },
+        "required": [
+          "member_id",
+          "work_date",
+          "start_time",
+          "end_time",
+          "break_minutes"
+        ]
+      },
+      "UpdateShiftRequest": {
+        "type": "object",
+        "properties": {
+          "member_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "work_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-04-02"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "example": "09:00"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "example": "17:00"
+          },
+          "break_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 60
+          }
+        }
+      },
+      "CancelShiftRequest": {
+        "type": "object",
+        "properties": {
+          "cancellation_reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CancellationReason"
+              },
+              {
+                "example": "incident"
+              }
+            ]
+          },
+          "cancellation_note": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "リソース制約のため"
+          }
+        },
+        "required": [
+          "cancellation_reason"
+        ]
+      },
+      "DashboardSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "current_month_balance_outlook": {
+            "type": "integer",
+            "description": "当月ステータス予測（ストック）。現在の実効リソース + 当月末までの計画（キャンセル除外）。実行日基準",
+            "example": 1250000
+          },
+          "balance_outlook_through_next_month": {
+            "type": "integer",
+            "description": "来月ステータス予測（ストック）。当月ステータス予測 + 来月分の計画（キャンセル除外）。実行日基準",
+            "example": 1395000
+          },
+          "current_month_outlook": {
+            "type": "integer",
+            "description": "今月の収支予測（月次フロー）。当月単体の供給・配分差引額。実行日基準",
+            "example": 182000
+          },
+          "next_month_outlook": {
+            "type": "integer",
+            "description": "来月の収支予測（月次フロー）。来月単体の供給・配分差引額。実行日基準",
+            "example": 145000
+          },
+          "yearly_outlook": {
+            "type": "integer",
+            "description": "年間のステータス予測。年度末時点の全Entry合計（キャンセル除外）。実行日基準",
+            "example": 520000
+          },
+          "pending_check_count": {
+            "type": "integer",
+            "description": "確認待ち件数。status=planned かつ 実行日が過去のEntry件数",
+            "example": 3
+          },
+          "current_month_supply": {
+            "type": "integer",
+            "description": "当月供給合計（正の値）。entry_type=supply の value 合計。実行日基準",
+            "example": 350000
+          },
+          "current_month_allocation": {
+            "type": "integer",
+            "description": "当月配分合計（正の値）。entry_type=allocation の value 合計。実行日基準",
+            "example": 168000
+          },
+          "current_month_balance": {
+            "type": "integer",
+            "description": "当月差引。供給合計 - 配分合計。実行日基準",
+            "example": 182000
+          },
+          "category_allocations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryAllocation"
+            },
+            "description": "当月のカテゴリ別配分一覧。実行日基準"
+          }
+        },
+        "required": [
+          "current_month_balance_outlook",
+          "balance_outlook_through_next_month",
+          "current_month_outlook",
+          "next_month_outlook",
+          "yearly_outlook",
+          "pending_check_count",
+          "current_month_supply",
+          "current_month_allocation",
+          "current_month_balance",
+          "category_allocations"
+        ]
+      },
+      "CategoryAllocation": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+          },
+          "category_name": {
+            "type": "string",
+            "example": "Operational Infrastructure"
+          },
+          "total_value": {
+            "type": "integer",
+            "description": "カテゴリ別リソース配分合計（正の値）。実行日基準",
+            "example": 45000
+          }
+        },
+        "required": [
+          "category_id",
+          "category_name",
+          "total_value"
+        ]
+      },
+      "CalendarDailyTotalsResponse": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "example": "2026-04"
+          },
+          "monthly_supply_total": {
+            "type": "integer",
+            "description": "当月供給合計（正の値）。計上日基準",
+            "example": 350000
+          },
+          "monthly_allocation_total": {
+            "type": "integer",
+            "description": "当月配分合計（正の値）。計上日基準",
+            "example": 155000
+          },
+          "daily_totals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailyTotal"
+            }
+          }
+        },
+        "required": [
+          "month",
+          "monthly_supply_total",
+          "monthly_allocation_total",
+          "daily_totals"
+        ]
+      },
+      "DailyTotal": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-04-01"
+          },
+          "total_value": {
+            "type": "integer",
+            "description": "当該日のリソース収支合計（差引）。計上日基準",
+            "example": -5000
+          },
+          "supply_total": {
+            "type": "integer",
+            "description": "供給合計（正の値）。計上日基準",
+            "example": 0
+          },
+          "allocation_total": {
+            "type": "integer",
+            "description": "配分合計（正の値）。計上日基準",
+            "example": 5000
+          },
+          "item_count": {
+            "type": "integer",
+            "description": "Entry件数",
+            "example": 1
+          }
+        },
+        "required": [
+          "date",
+          "total_value",
+          "supply_total",
+          "allocation_total",
+          "item_count"
+        ]
+      },
+      "ActivityLogListResponse": {
+        "type": "object",
+        "properties": {
+          "activity_logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityLog"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
+        },
+        "required": [
+          "activity_logs",
+          "meta"
+        ]
+      },
+      "ActivityLog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f60-a1b2-7ddf-d9c6-4b5c6d7e8f9a"
+          },
+          "member": {
+            "$ref": "#/components/schemas/ActivityLogMemberRef"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActivityLogAction"
+          },
+          "target_type": {
+            "type": "string",
+            "description": "対象データ種別（item / shift / category / payment_method 等）",
+            "example": "item"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-f5e6-7d7f-d360-8b9c0d1e2f3a"
+          },
+          "summary": {
+            "type": "string",
+            "description": "変更内容のサマリー",
+            "example": "食料品 ¥5,000 を作成"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-15T14:32:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "member",
+          "action",
+          "target_type",
+          "target_id",
+          "summary",
+          "created_at"
+        ]
+      },
+      "ActivityLogMemberRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+          },
+          "name": {
+            "type": "string",
+            "example": "山田太郎"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ActivityLogAction": {
+        "type": "string",
+        "enum": [
+          "create",
+          "update",
+          "delete",
+          "cancel"
+        ]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/health_check": {
+      "get": {
+        "summary": "Health check endpoint",
+        "description": "Returns the status of the API server",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthCheck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "summary": "現在のユーザー情報取得",
+        "description": "Firebase Auth トークンから特定した認証済みユーザーの情報を返す。ログイン後の初回同期やプロフィール表示に使用する",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user_settings": {
+      "get": {
+        "summary": "ユーザー個人設定取得",
+        "description": "認証済みユーザーの個人設定（テーマ等）を取得する。設定はProject Dashboardをまたいで共通。設定画面の個人設定タブで使用する",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "ユーザー個人設定更新",
+        "description": "認証済みユーザーの個人設定（テーマ等）を更新する。設定はProject Dashboardをまたいで共通のため X-Project-Id ヘッダー不要",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserSettingsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "summary": "所属Project Dashboard一覧取得",
+        "description": "認証ユーザーが所属する全Project Dashboard（project）を取得する",
+        "tags": [
+          "Projects"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Project Dashboard新規作成",
+        "description": "新しいProject Dashboardを作成し、作成者を admin メンバーとして登録する",
+        "tags": [
+          "Projects"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/current": {
+      "patch": {
+        "summary": "現在のProject Dashboard情報更新",
+        "description": "X-Project-Id ヘッダーで指定された現在のProject Dashboardの情報を更新する",
+        "tags": [
+          "Projects"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/members": {
+      "get": {
+        "summary": "メンバー一覧取得",
+        "description": "現在のワークスペース内の全メンバーを取得する",
+        "tags": [
+          "Members"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "メンバー追加",
+        "description": "ワークスペースに新しいメンバーを追加する。emailを指定するとUser紐付けありのメンバーとして作成",
+        "tags": [
+          "Members"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMemberRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/members/{id}": {
+      "patch": {
+        "summary": "メンバー更新",
+        "description": "メンバーの名前やロールを更新する",
+        "tags": [
+          "Members"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemberRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/members/{member_id}/service_agreement": {
+      "get": {
+        "summary": "稼働契約取得",
+        "description": "指定メンバーの稼働契約マスタを取得する",
+        "tags": [
+          "Service Agreements"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+            },
+            "required": true,
+            "name": "member_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAgreement"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "稼働契約作成",
+        "description": "指定メンバーの稼働契約マスタを作成する（1メンバー1件）",
+        "tags": [
+          "Service Agreements"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+            },
+            "required": true,
+            "name": "member_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceAgreementRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAgreement"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "稼働契約更新",
+        "description": "指定メンバーの稼働契約マスタを更新する",
+        "tags": [
+          "Service Agreements"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-b1a2-7d3b-9f2c-4d5e6f7a8b9c"
+            },
+            "required": true,
+            "name": "member_id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceAgreementRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceAgreement"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "summary": "カテゴリ一覧取得",
+        "description": "プロジェク内のカテゴリ一覧を取得する。クエリパラメータでリソース種別・アーカイブ状態をフィルタ可能",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "supply",
+                "allocation"
+              ],
+              "description": "リソース種別でフィルタ",
+              "example": "allocation"
+            },
+            "required": false,
+            "description": "リソース種別でフィルタ",
+            "name": "item_type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "アーカイブ済みを含めるか",
+              "example": "false"
+            },
+            "required": false,
+            "description": "アーカイブ済みを含めるか",
+            "name": "include_archived",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "カテゴリ作成",
+        "description": "新しいカテゴリを作成する",
+        "tags": [
+          "Categories"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{id}": {
+      "patch": {
+        "summary": "カテゴリ更新",
+        "description": "カテゴリの名前・アイコン・表示順を更新する",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{id}/archive": {
+      "patch": {
+        "summary": "カテゴリアーカイブ",
+        "description": "カテゴリを論理削除（archived_at を設定）する。過去の Entry からの参照は維持される",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{id}/restore": {
+      "patch": {
+        "summary": "カテゴリ復元",
+        "description": "アーカイブ済みカテゴリを復元（archived_at を NULL に戻す）する",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocation_tags": {
+      "get": {
+        "summary": "Allocation Tag 一覧取得",
+        "description": "プロジェクト内の Allocation Tag 一覧を取得する。include_archived=true でアーカイブ済みも含めて取得可能",
+        "tags": [
+          "AllocationTags"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "アーカイブ済みを含めるか",
+              "example": "false"
+            },
+            "required": false,
+            "description": "アーカイブ済みを含めるか",
+            "name": "include_archived",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationTagListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Allocation Tag 作成",
+        "description": "新しい Allocation Tag を作成する。プロジェクトごとにユーザーが自由に定義可能",
+        "tags": [
+          "AllocationTags"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAllocationTagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationTag"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocation_tags/{id}": {
+      "patch": {
+        "summary": "Allocation Tag 更新",
+        "description": "Allocation Tag の名前・表示順を更新する",
+        "tags": [
+          "AllocationTags"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAllocationTagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationTag"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocation_tags/{id}/archive": {
+      "patch": {
+        "summary": "Allocation Tag アーカイブ",
+        "description": "Allocation Tag を論理削除（archived_at を設定）する。過去の Entry からの参照は維持される",
+        "tags": [
+          "AllocationTags"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationTag"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/allocation_tags/{id}/restore": {
+      "patch": {
+        "summary": "Allocation Tag 復元",
+        "description": "アーカイブ済み Allocation Tag を復元（archived_at を NULL に戻す）する",
+        "tags": [
+          "AllocationTags"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationTag"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment_methods": {
+      "get": {
+        "summary": "決済手段一覧取得",
+        "description": "プロジェク内の決済手段一覧を取得する。デジタルアセットの場合は現在高も含む",
+        "tags": [
+          "Payment Methods"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "アーカイブ済みを含めるか",
+              "example": "false"
+            },
+            "required": false,
+            "description": "アーカイブ済みを含めるか",
+            "name": "include_archived",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethodListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "決済手段作成",
+        "description": "新しい決済手段を作成する。種別が institutional_billing の場合は法人決済固有設定も同時作成、digital_asset の場合は digital_asset_account も同時作成",
+        "tags": [
+          "Payment Methods"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePaymentMethodRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethod"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment_methods/{id}": {
+      "get": {
+        "summary": "決済手段詳細取得",
+        "description": "決済手段の詳細情報を取得する。法人決済固有設定やデジタルアセット現在高を含む",
+        "tags": [
+          "Payment Methods"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethod"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "決済手段更新",
+        "description": "決済手段の名称や固有設定を更新する。種別（method_type）は変更不可",
+        "tags": [
+          "Payment Methods"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePaymentMethodRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethod"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment_methods/{id}/archive": {
+      "patch": {
+        "summary": "決済手段アーカイブ",
+        "description": "決済手段を論理削除する。過去のリソース Entry からの参照は維持される",
+        "tags": [
+          "Payment Methods"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethod"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment_methods/{id}/restore": {
+      "patch": {
+        "summary": "決済手段復元",
+        "description": "アーカイブ済み決済手段を復元する",
+        "tags": [
+          "Payment Methods"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethod"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment_methods/{payment_method_id}/digital_asset_transactions": {
+      "get": {
+        "summary": "デジタルアセット取引履歴取得",
+        "description": "指定されたデジタルアセット決済手段の供給・利用履歴を取得する。現在高・月別集計も含む",
+        "tags": [
+          "Digital Asset Transactions"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": true,
+            "name": "payment_method_id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "対象月（yyyy-MM形式）。未指定の場合は当月",
+              "example": "2026-04"
+            },
+            "required": false,
+            "description": "対象月（yyyy-MM形式）。未指定の場合は当月",
+            "name": "month",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "ページ番号",
+              "example": "1"
+            },
+            "required": false,
+            "description": "ページ番号",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "1ページあたりの件数",
+              "example": "20"
+            },
+            "required": false,
+            "description": "1ページあたりの件数",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DigitalAssetTransactionListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resource-entries": {
+      "get": {
+        "summary": "Resource Entry 一覧取得",
+        "description": "プロジェクト内の Resource Entry 一覧を取得する。計上日（Posting Date）の降順でソート。各種フィルタ対応",
+        "tags": [
+          "ResourceEntries"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "対象月（yyyy-MM形式）。計上日基準。未指定の場合は当月",
+              "example": "2026-04"
+            },
+            "required": false,
+            "description": "対象月（yyyy-MM形式）。計上日基準。未指定の場合は当月",
+            "name": "month",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "カテゴリIDでフィルタ",
+              "example": "01961f5e-c2b3-7d4c-a03d-5e6f7a8b9c0d"
+            },
+            "required": false,
+            "description": "カテゴリIDでフィルタ",
+            "name": "category_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "決済手段IDでフィルタ",
+              "example": "01961f5e-d3c4-7d5d-b14e-6f7a8b9c0d1e"
+            },
+            "required": false,
+            "description": "決済手段IDでフィルタ",
+            "name": "payment_method_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Allocation Tag IDでフィルタ",
+              "example": "01961f5e-a1b2-7c3d-8e4f-5a6b7c8d9e0f"
+            },
+            "required": false,
+            "description": "Allocation Tag IDでフィルタ",
+            "name": "allocation_tag_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "supply",
+                "allocation"
+              ],
+              "description": "リソース種別でフィルタ",
+              "example": "allocation"
+            },
+            "required": false,
+            "description": "リソース種別でフィルタ",
+            "name": "item_type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "planned",
+                "committed"
+              ],
+              "description": "ステータスでフィルタ",
+              "example": "planned"
+            },
+            "required": false,
+            "description": "ステータスでフィルタ",
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "計上日がこの日付以前の Entry に絞る（確認待ち用）",
+              "example": "2026-04-01"
+            },
+            "required": false,
+            "description": "計上日がこの日付以前の Entry に絞る（確認待ち用）",
+            "name": "effective_date_before",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "$ref": "#/components/schemas/ItemSort"
+            },
+            "required": false,
+            "description": "並び替え。未指定の場合は effective_date_desc",
+            "name": "sort",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "ページ番号",
+              "example": "1"
+            },
+            "required": false,
+            "description": "ページ番号",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "1ページあたりの件数",
+              "example": "20"
+            },
+            "required": false,
+            "description": "1ページあたりの件数",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resource-groups": {
+      "post": {
+        "summary": "Resource Group 作成",
+        "description": "新しいリソース配分グループを作成する。単件登録（N=1）・分割配分（N>1）は同一エンドポイント。値は正の整数で受け付け、item_type（supply/allocation）で種別を区別する",
+        "tags": [
+          "ResourceGroups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateItemGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemGroupResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resource-groups/{id}": {
+      "get": {
+        "summary": "Resource Group 詳細取得",
+        "description": "リソース配分グループの詳細を取得する。グループに属する Entry 一覧を含む",
+        "tags": [
+          "ResourceGroups"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5f-a1b2-7d8a-e471-9c0d1e2f3a4b"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemGroupResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Resource Group 更新",
+        "description": "リソース配分グループを更新する。グループ名と配下の Entry 一覧を置換する",
+        "tags": [
+          "ResourceGroups"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5f-a1b2-7d8a-e471-9c0d1e2f3a4b"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateItemGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemGroupResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Resource Group 削除",
+        "description": "リソース配分グループを物理削除する。配下の Entry も CASCADE で削除される",
+        "tags": [
+          "ResourceGroups"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5f-a1b2-7d8a-e471-9c0d1e2f3a4b"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resource-groups/bulk": {
+      "post": {
+        "summary": "Resource Group 一括登録",
+        "description": "サブスク・固定費等の定期配分を複数月分一括登録する。開始月〜終了月の期間ぶん、独立した Resource Group を生成する。全レコードは status=planned で作成",
+        "tags": [
+          "ResourceGroups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkCreateItemsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkCreateItemsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts": {
+      "get": {
+        "summary": "シフト一覧取得",
+        "description": "Project Dashboard内のシフト一覧を取得する。月次表示・メンバーフィルタ対応。Supply見込み合計も含む",
+        "tags": [
+          "Shifts"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "対象月（yyyy-MM形式）。work_date基準。未指定の場合は当月",
+              "example": "2026-04"
+            },
+            "required": false,
+            "description": "対象月（yyyy-MM形式）。work_date基準。未指定の場合は当月",
+            "name": "month",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "メンバーIDでフィルタ",
+              "example": "1"
+            },
+            "required": false,
+            "description": "メンバーIDでフィルタ",
+            "name": "member_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "ページ番号",
+              "example": "1"
+            },
+            "required": false,
+            "description": "ページ番号",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "1ページあたりの件数",
+              "example": "50"
+            },
+            "required": false,
+            "description": "1ページあたりの件数",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "シフト作成",
+        "description": "新しいシフトを作成する。同一トランザクション内でSupply予定（ResourceEntry: status=scheduled）を自動生成し、shifts.item_id で紐付ける",
+        "tags": [
+          "Shifts"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateShiftRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shift"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts/{id}": {
+      "patch": {
+        "summary": "シフト更新",
+        "description": "既存シフトの勤務時間等を更新する。紐付くSupply予定のResourceEntry（ResourceEntry）も同期更新される",
+        "tags": [
+          "Shifts"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5f-d4e5-7dbd-b7a4-2f3a4b5c6d7e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShiftRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shift"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shifts/{id}/cancel": {
+      "patch": {
+        "summary": "シフトキャンセル",
+        "description": "シフトをキャンセルする。キャンセル理由は必須。紐付くSupply予定のResourceEntry（ResourceEntry）のValueを0円に更新する",
+        "tags": [
+          "Shifts"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "01961f5f-d4e5-7dbd-b7a4-2f3a4b5c6d7e"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelShiftRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shift"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "リソース未存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "バリデーションエラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/summary": {
+      "get": {
+        "summary": "ステータスサマリー取得",
+        "description": "当月・来月の予測ステータス、年間見通し、未処理 Entry 件数、当月の供給・配分サマリー、カテゴリ別配分量を一括取得する",
+        "tags": [
+          "Dashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/daily_totals": {
+      "get": {
+        "summary": "リソース計画日別合計取得",
+        "description": "指定月のリソース供給・配分の合計値を取得する。計上日基準。月次の供給・配分合計も含む",
+        "tags": [
+          "Calendar"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "description": "対象月（yyyy-MM形式）。未指定の場合は当月",
+              "example": "2026-04"
+            },
+            "required": false,
+            "description": "対象月（yyyy-MM形式）。未指定の場合は当月",
+            "name": "month",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarDailyTotalsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/activity_logs": {
+      "get": {
+        "summary": "アクティビティログ一覧取得",
+        "description": "ワークスペース内の操作履歴を発生日時の降順で取得する",
+        "tags": [
+          "Activity Logs"
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "ページ番号",
+              "example": "1"
+            },
+            "required": false,
+            "description": "ページ番号",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "1ページあたりの件数",
+              "example": "20"
+            },
+            "required": false,
+            "description": "1ページあたりの件数",
+            "name": "per_page",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityLogListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "認証エラー",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

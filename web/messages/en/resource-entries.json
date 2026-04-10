@@ -1,0 +1,121 @@
+{
+  "entries": {
+    "itemType": {
+      "inflow": "Supply",
+      "outflow": "Allocation"
+    },
+    "itemStatus": {
+      "scheduled": "Planned",
+      "settled": "Committed"
+    },
+    "methodType": {
+      "institutional_billing": "Corporate Settlement",
+      "digital_asset": "Digital Asset",
+      "petty_cash": "Petty Cash",
+      "direct_disbursement": "Direct Disbursement",
+      "distributed_settlement": "Deferred Payment",
+      "other": "Other"
+    },
+    "sortLabel": {
+      "effective_date_desc": "Effective date (newest)",
+      "effective_date_asc": "Effective date (oldest)",
+      "value_desc": "Value (highest)",
+      "value_asc": "Value (lowest)"
+    },
+    "modal": {
+      "titleCreate": "Create Resource Entry",
+      "titleDetail": "Entry Details",
+      "titleEdit": "Edit Entry"
+    },
+    "toast": {
+      "created": "Resource entry created successfully",
+      "createFailed": "Failed to create. Please try again.",
+      "updated": "Resource entry updated successfully",
+      "updateFailed": "Failed to update. Please try again.",
+      "deleted": "Resource entry deleted successfully",
+      "deleteFailed": "Failed to delete. Please try again."
+    },
+    "form": {
+      "itemType": "Type",
+      "status": "Status",
+      "required": "(required)",
+      "itemName": "Entry name",
+      "itemNamePlaceholder": "e.g. Project A Resource Allocation",
+      "category": "Resource Category",
+      "paymentMethod": "Settlement & Asset Management",
+      "selectPlaceholder": "Select",
+      "value": "Value",
+      "valuePlaceholder": "e.g. 150000",
+      "effectiveDate": "Effective date",
+      "itemDate": "Incurred date",
+      "advancedOptions": "Advanced options (Label, Member, Memo)",
+      "label": "Tag",
+      "labelNone": "None",
+      "member": "Assignee",
+      "memberNone": "Not specified",
+      "memo": "Memo",
+      "memoPlaceholder": "Enter an optional memo (up to 500 characters)",
+      "submitCreate": "Create",
+      "submitUpdate": "Save",
+      "submittingCreate": "Creating...",
+      "submittingUpdate": "Saving...",
+      "cancelConfirm": "Unsaved changes will be lost. Close?"
+    },
+    "distributed_settlement": {
+      "label": "Deferred Payment",
+      "totalValue": "Total Allocation",
+      "totalValueHint": "Enter total amount for deferred payment",
+      "totalValuePlaceholder": "e.g. 1200000",
+      "count": "Number of cycles",
+      "countHint": "1–60",
+      "startMonth": "Start month",
+      "startMonthHint": "Auto-calculated (editable)",
+      "effectiveDateHint": "Auto-calculated from incurred date & settlement method",
+      "schedule": "Allocation schedule",
+      "scheduleMonth": "Month",
+      "scheduleValue": "Value",
+      "scheduleExclude": "Exclude from equal split",
+      "fractionNote": "(includes remainder)",
+      "valueAriaLabel": "Value for {month}",
+      "excludeAriaLabel": "Exclude {month} from equal split"
+    },
+    "list": {
+      "title": "Resource Entry List",
+      "new": "+ New Entry",
+      "empty": "No Entry yet",
+      "emptyAction": "+ Create your first Resource Entry",
+      "headerEffectiveDate": "Effective date",
+      "headerItemName": "Entry name",
+      "headerCategory": "Category",
+      "headerPaymentMethod": "Settlement & Asset",
+      "headerStatus": "Status",
+      "headerValue": "Value"
+    },
+    "filter": {
+      "itemType": "Type",
+      "all": "All",
+      "sort": "Sort by"
+    },
+    "pagination": {
+      "prev": "← Previous",
+      "next": "Next →",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "validation": {
+      "valueRequired": "Value is required",
+      "valueMin": "Value must be at least 1",
+      "itemNameRequired": "Entry name is required",
+      "itemNameMax": "Must be 100 characters or less",
+      "categoryRequired": "Please select a category",
+      "itemDateRequired": "Incurred date is required",
+      "memoMax": "Must be 500 characters or less",
+      "effectiveDateRequired": "Effective date is required",
+      "totalValueRequired": "Total value is required",
+      "distributed_settlementCountRequired": "Number of cycles is required",
+      "startMonthRequired": "Start month is required",
+      "scheduleMismatch": "Allocation schedule does not match number of cycles",
+      "excludeExceedsTotal": "Excluded items total exceeds allocation value"
+    }
+  }
+}

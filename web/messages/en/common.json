@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "title": "Ground Control",
+    "description": "Strategic Resource Planning system for visualizing supply and allocation of project resources."
+  },
+  "appName": "Ground Control",
+  "nav": {
+    "home": "Home",
+    "calendar": "Calendar",
+    "items": "Resource Entries",
+    "shifts": "Assignments",
+    "settings": "Settings",
+    "mainNav": "Main navigation",
+    "createItem": "Log Entry",
+    "create": "Log"
+  },
+  "action": {
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "← Back"
+  },
+  "error": {
+    "generic": "An error occurred. Please try again later.",
+    "loadFailed": "Failed to load data. Please try again later.",
+    "network": "A network error occurred. Please check your internet connection."
+  },
+  "confirm": {
+    "delete": "This cannot be undone. Are you sure you want to delete?",
+    "discardChanges": "Unsaved changes will be lost. Close?",
+    "discardTitle": "Discard changes",
+    "deleteTitle": "Confirm deletion"
+  },
+  "loading": "Loading...",
+  "theme": {
+    "starfield": "Starfield",
+    "nebula": "Nebula",
+    "aurora": "Aurora",
+    "slate": "Deep Slate",
+    "cockpitAmber": "Cockpit Amber",
+    "midnightHorizon": "Midnight Horizon",
+    "cosmicGold": "Cosmic Gold",
+    "sapphireDepth": "Sapphire Depth",
+    "iceCockpit": "Ice Cockpit",
+    "roseDusk": "Rose Dusk",
+    "forestDepth": "Forest Depth",
+    "moonlight": "Moonlight",
+    "crimsonNeon": "Crimson Neon"
+  }
+}

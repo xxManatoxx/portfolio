@@ -1,0 +1,31 @@
+{
+  "dashboard": {
+    "empty": {
+      "welcome": "ようこそ Ground Control へ",
+      "prompt": "まずはリソース実績を登録してみましょう",
+      "description": "リソース供給（Supply）や配分（Allocation）の計画を登録することで、\n将来の運用予測が可視化されます",
+      "cta": "リソース実績を登録"
+    },
+    "outlook": {
+      "currentMonth": "当月",
+      "nextMonth": "来月",
+      "balanceOutlook": "（需給予測）",
+      "monthlyFlow": "月次需給: {value}",
+      "yearly": "年間予測"
+    },
+    "pendingCheck": {
+      "title": "要承認実績",
+      "count": "{count}件"
+    },
+    "summary": {
+      "title": "当月のリソース需給サマリー",
+      "supply": "供給 (Supply)",
+      "allocation": "配分 (Allocation)",
+      "balance": "差引 (Net)"
+    },
+    "category": {
+      "title": "区分別リソース配分（当月）",
+      "other": "その他"
+    }
+  }
+}

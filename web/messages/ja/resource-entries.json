@@ -1,0 +1,121 @@
+{
+  "entries": {
+    "itemType": {
+      "supply": "供給 (Supply)",
+      "allocation": "配分 (Allocation)"
+    },
+    "itemStatus": {
+      "planned": "計画 (Planned)",
+      "committed": "確定 (Committed)"
+    },
+    "methodType": {
+      "institutional_billing": "法人一括精算",
+      "digital_asset": "デジタル資産",
+      "petty_cash": "小口現金",
+      "direct_disbursement": "直接送金",
+      "distributed_settlement": "長期分散計上",
+      "other": "その他"
+    },
+    "sortLabel": {
+      "effective_date_desc": "計上日 新しい順",
+      "effective_date_asc": "計上日 古い順",
+      "value_desc": "金額 高い順",
+      "value_asc": "金額 低い順"
+    },
+    "modal": {
+      "titleCreate": "リソース実績を登録",
+      "titleDetail": "Entry詳細",
+      "titleEdit": "Entryを編集"
+    },
+    "toast": {
+      "created": "リソース実績を登録しました",
+      "createFailed": "登録に失敗しました。もう一度お試しください。",
+      "updated": "リソース実績を更新しました",
+      "updateFailed": "更新に失敗しました。もう一度お試しください。",
+      "deleted": "リソース実績を削除しました",
+      "deleteFailed": "削除に失敗しました。もう一度お試しください。"
+    },
+    "form": {
+      "itemType": "需給種別",
+      "status": "ステータス",
+      "required": "（必須）",
+      "itemName": "Entry名",
+      "itemNamePlaceholder": "例：プロジェクトA リソース投入",
+      "category": "リソース区分",
+      "paymentMethod": "決済・アセット管理",
+      "selectPlaceholder": "選択してください",
+      "value": "金額",
+      "valuePlaceholder": "例：150000",
+      "effectiveDate": "計上日",
+      "itemDate": "発生日",
+      "advancedOptions": "詳細オプション（タグ・メンバー・メモ）",
+      "label": "タグ",
+      "labelNone": "なし",
+      "member": "担当リソース",
+      "memberNone": "指定なし",
+      "memo": "メモ",
+      "memoPlaceholder": "任意のメモを入力してください（500文字以内）",
+      "submitCreate": "登録する",
+      "submitUpdate": "保存する",
+      "submittingCreate": "登録中...",
+      "submittingUpdate": "保存中...",
+      "cancelConfirm": "入力内容が失われます。閉じますか？"
+    },
+    "distributed_settlement": {
+      "label": "分散計上",
+      "totalValue": "計上総額",
+      "totalValueHint": "分散計上する総額を入力してください",
+      "totalValuePlaceholder": "例：1200000",
+      "count": "分散回数",
+      "countHint": "1〜60回",
+      "startMonth": "開始月",
+      "startMonthHint": "自動計算（手動変更可）",
+      "effectiveDateHint": "発生日・決済プランから自動計算",
+      "schedule": "計上スケジュール",
+      "scheduleMonth": "月",
+      "scheduleValue": "金額",
+      "scheduleExclude": "均等割対象外",
+      "fractionNote": "（端数含む）",
+      "valueAriaLabel": "{month} の金額",
+      "excludeAriaLabel": "{month} を均等割対象外にする"
+    },
+    "list": {
+      "title": "リソース実績一覧",
+      "new": "+ 新規登録",
+      "empty": "まだ実績がありません",
+      "emptyAction": "+ 最初のリソース実績を登録する",
+      "headerEffectiveDate": "計上日",
+      "headerItemName": "Entry名",
+      "headerCategory": "区分",
+      "headerPaymentMethod": "決済・アセット",
+      "headerStatus": "状態",
+      "headerValue": "金額"
+    },
+    "filter": {
+      "itemType": "種別",
+      "all": "全て",
+      "sort": "並び替え"
+    },
+    "pagination": {
+      "prev": "← 前へ",
+      "next": "次へ →",
+      "prevMonth": "前月",
+      "nextMonth": "翌月"
+    },
+    "validation": {
+      "valueRequired": "金額を入力してください",
+      "valueMin": "1円以上の金額を入力してください",
+      "itemNameRequired": "Entry名を入力してください",
+      "itemNameMax": "100文字以内で入力してください",
+      "categoryRequired": "区分を選択してください",
+      "itemDateRequired": "発生日を入力してください",
+      "memoMax": "500文字以内で入力してください",
+      "effectiveDateRequired": "計上日を入力してください",
+      "totalValueRequired": "総額を入力してください",
+      "installmentCountRequired": "分割回数を入力してください",
+      "startMonthRequired": "開始月を入力してください",
+      "scheduleMismatch": "計上スケジュールが分割回数と一致しません",
+      "excludeExceedsTotal": "均等割対象外の合計が総額以上です"
+    }
+  }
+}

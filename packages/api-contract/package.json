@@ -1,0 +1,19 @@
+{
+  "name": "@portfolio/api-contract",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "generate": "orval"
+  },
+  "dependencies": {
+    "msw": "^2.12.14",
+    "@faker-js/faker": "^9.0.0"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": ">=5"
+  },
+  "devDependencies": {
+    "orval": "^7.9.0"
+  }
+}

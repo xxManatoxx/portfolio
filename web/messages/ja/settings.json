@@ -1,0 +1,120 @@
+{
+  "settings": {
+    "title": "設定",
+    "backToHome": "ホームに戻る",
+    "tabLabel": "設定タブ",
+    "tabs": {
+      "project": "システム設定",
+      "personal": "個人設定"
+    },
+    "project": {
+      "info": "プロジェクト情報",
+      "name": "プロジェクト名",
+      "nameLabel": "プロジェクト名",
+      "toast": {
+        "nameUpdated": "プロジェクト名を更新しました",
+        "nameUpdateFailed": "プロジェクト名の更新に失敗しました"
+      }
+    },
+    "member": {
+      "title": "要員（リソース）管理",
+      "userLink": "ユーザーID紐付け",
+      "hasUser": "あり",
+      "noUser": "なし",
+      "addMember": "+ 新規リソースを追加",
+      "addModalTitle": "リソースを追加",
+      "editModalTitle": "リソース情報を編集",
+      "nameLabel": "リソース名",
+      "roleLabel": "権限ロール",
+      "emailLabel": "招待メールアドレス（任意）",
+      "adding": "追加中...",
+      "add": "追加",
+      "updating": "更新中...",
+      "update": "更新",
+      "role": {
+        "admin": "管理者",
+        "editor": "編集者",
+        "viewer": "閲覧者"
+      },
+      "toast": {
+        "added": "リソースを追加しました",
+        "addFailed": "リソースの追加に失敗しました",
+        "updated": "リソース情報を更新しました",
+        "updateFailed": "リソース情報の更新に失敗しました"
+      }
+    },
+    "workContract": {
+      "title": "サービス提供条件マスタ",
+      "empty": "サービス提供条件が設定されたリソースはいません",
+      "hourlyWageShort": "単価¥{wage}",
+      "transportationFeeShort": "付加経費¥{fee}/{unit}",
+      "closingDayShort": "締日:{day}日",
+      "settlementShort": "支払:{offset}{day}日",
+      "offsetMonth": {
+        "current": "当月",
+        "next": "翌月",
+        "twoMonthsLater": "翌々月"
+      },
+      "modalTitleCreate": "サービス提供条件の登録",
+      "modalTitleEdit": "サービス提供条件の編集",
+      "hourlyWageLabel": "基本単価（円/h）",
+      "transportationFeeLabel": "固定付加経費（円）",
+      "transportationFeeUnitLabel": "付加経費単位",
+      "closingDayLabel": "締め日",
+      "settlementDayLabel": "支払日",
+      "settlementMonthLabel": "支払月",
+      "feeUnit": {
+        "daily": "日額",
+        "monthly": "月額"
+      },
+      "toast": {
+        "created": "サービス提供条件を登録しました",
+        "createFailed": "サービス提供条件の登録に失敗しました",
+        "updated": "サービス提供条件を更新しました",
+        "updateFailed": "サービス提供条件の更新に失敗しました"
+      }
+    },
+    "menu": {
+      "title": "システム管理メニュー",
+      "categories": "リソース区分管理",
+      "allocationTags": "実績分類タグ管理",
+      "paymentMethods": "決済・アセット管理",
+      "activityLog": "アクティビティログ"
+    },
+    "language": {
+      "title": "言語設定",
+      "currentLanguage": "現在の言語",
+      "change": "変更",
+      "locale": {
+        "ja": "日本語",
+        "en": "English"
+      },
+      "toast": {
+        "changed": "言語を変更しました"
+      }
+    },
+    "theme": {
+      "title": "テーマ設定",
+      "currentTheme": "現在のテーマ",
+      "change": "変更",
+      "selectModalTitle": "テーマを選択",
+      "selectModalLabel": "テーマ選択",
+      "toast": {
+        "changed": "テーマを変更しました",
+        "changeFailed": "テーマの変更に失敗しました"
+      }
+    },
+    "account": {
+      "title": "アカウント",
+      "switchProject": "プロジェクト切替",
+      "logout": "ログアウト",
+      "logoutConfirm": "ログアウトしますか？",
+      "yes": "はい",
+      "no": "いいえ",
+      "toast": {
+        "loggedOut": "ログアウトしました",
+        "logoutFailed": "ログアウトに失敗しました"
+      }
+    }
+  }
+}

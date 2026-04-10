@@ -1,0 +1,32 @@
+@utility sapphire-depth-bg {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(30,60,200,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(20,40,180,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, #04081a 0%, #020410 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 16% 26%, rgba(100,150,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 62%, rgba(80,130,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 62% 16%, rgba(120,170,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 46%, rgba(90,140,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 26% 82%, rgba(110,160,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 56% 32%, rgba(70,120,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 72%, rgba(100,150,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 22%, rgba(120,170,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 36% 52%, rgba(80,130,255,0.6) 0%, transparent 100%),
+      radial-gradient(2px 2px at 12% 68%, rgba(60,110,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}
